@@ -1,0 +1,19 @@
+===== v2
+1 w030 wait_s ['NC x1.012 p=1.7e-06', 'FH x1.010 p=1.4e-06', 'EH x1.011 p=1.8e-07']
+1 w030 travel_s ['NC x1.015 p=3.5e-06', 'FH x1.014 p=3.5e-06', 'EH x1.014 p=5.6e-09']
+1 w030 cv ['NC x1.005 p=1', 'FH x1.001 p=1', 'EH x1.038 p=0.0017']
+2 EH-FH ratio diff 0.160 [0.083, 0.238]
+3 local ['local_10 x0.98 p=0.7', 'local_20 x1.07 p=0.095', 'local_50 x1.27 p=3.6e-06']
+===== v3
+1 w030 wait_s ['NC x1.009 p=6.5e-06', 'FH x1.008 p=6.5e-06', 'EH x1.009 p=1.7e-06']
+1 w030 travel_s ['NC x1.015 p=5.2e-06', 'FH x1.013 p=5.2e-06', 'EH x1.013 p=5.2e-06']
+1 w030 cv ['NC x0.993 p=1', 'FH x0.999 p=1', 'EH x1.024 p=0.015']
+2 EH-FH ratio diff 0.091 [0.008, 0.168]
+3 local ['local_10 x0.81 p=6.5e-06', 'local_20 x0.76 p=1.2e-06', 'local_50 x0.75 p=6.5e-06']
+['experiment', 'setting', 'controller', 'seed', 'cv', 'cv_stop_mean', 'wait_s', 'hold_total_s', 'travel_s', 'unfinished', 'surge_factor', 'surge_stops', 'slowdown', 'n_riders', 'buses_removed', 'riders_moved', 'attempts']
+===== v3T
+1 w030 wait_s ['NC x1.006 p=0.001', 'FH x1.008 p=0.00034', 'EH x1.008 p=2.8e-05']
+1 w030 travel_s ['NC x1.014 p=5.2e-06', 'FH x1.014 p=5.2e-06', 'EH x1.013 p=5.2e-06']
+1 w030 cv ['NC x1.019 p=0.13', 'FH x1.020 p=0.13', 'EH x1.052 p=0.00012']
+2 EH-FH ratio diff 0.246 [0.180, 0.310]
+3 local ['local_10 x0.81 p=4e-06', 'local_20 x0.76 p=2.1e-06', 'local_50 x0.75 p=4e-06']

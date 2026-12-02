@@ -1,0 +1,12 @@
+PASS  v3: 1353 of 1353 runs, no missing values, 0 retried
+PASS  v3T: 1353 of 1353 runs, no missing values, 0 retried
+PASS  v2: 45 of 45 setting-by-rule groups have exactly 30 seeds
+PASS  v3: 45 of 45 setting-by-rule groups have exactly 30 seeds
+PASS  v3T: 45 of 45 setting-by-rule groups have exactly 30 seeds
+PASS  v2 re-run = original MSA 3 baseline: 90 of 90 runs match, biggest difference 0.0e+00
+PASS  v3 = scratch dwell-fix run: 1170 of 1170 runs match, biggest difference 0.0e+00
+PASS  v3T = scratch settled-table run: 270 of 270 runs match, biggest difference 0.0e+00
+PASS  global_sd1: the same surge draws in all three builds
+PASS  global_sd2: the same surge draws in all three builds
+PASS  global_sd3: the same surge draws in all three builds
+ALL CHECKS PASS

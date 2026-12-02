@@ -1,0 +1,21 @@
+## disturbance_reference
+  NC clean no surge: f=1.00 cv 0.103 wait 315 unfinished 0 of 1900 = 0%
+  NC clean surge sd3: f=3.83 cv 0.092 wait 3781 unfinished 4683 of 7258 = 65%
+  b4 removed at s5: gap b3->b5 at stops 5,6,10,15,19  NC [1201, 1327, 1520, 1806, 2084]  EH [1201, 1327, 1520, 1806, 1910]
+  EH smaller than NC by [0, 0, 0, 0, 0, 2, 2, 2, 1, 0, 128, 139, 151, 174] (stops 6-19)
+  EH holds b3 at control stops 0,5,10,15: [0.0, 0.0, 0.0, 120.0] | b3 arrives at s5/s10/s15: [2858, 3383, 3913]
+  EH holds b5 at control stops 0,5,10,15: [0.0, 0.0, 0.0, 0.0]  
+## shared_build_v3
+  NC clean no surge: f=1.00 cv 0.101 wait 315 unfinished 0 of 1900 = 0%
+  NC clean surge sd3: f=3.83 cv 0.066 wait 2303 unfinished 4683 of 7258 = 65%
+  b4 removed at s5: gap b3->b5 at stops 5,6,10,15,19  NC [1201, 1240, 1316, 1395, 1447]  EH [1201, 1240, 1316, 1393, 1294]
+  EH smaller than NC by [0, 0, 0, 0, 0, 1, 0, 0, 1, 2, 124, 131, 138, 153] (stops 6-19)
+  EH holds b3 at control stops 0,5,10,15: [0.0, 0.0, 0.0, 120.0] | b3 arrives at s5/s10/s15: [2858, 3383, 3913]
+  EH holds b5 at control stops 0,5,10,15: [0.0, 0.0, 0.0, 0.0]  
+## shared_build_v3_table_candidate
+  NC clean no surge: f=1.00 cv 0.082 wait 299 unfinished 0 of 1900 = 0%
+  NC clean surge sd3: f=3.83 cv 0.066 wait 2248 unfinished 4683 of 7258 = 65%
+  b4 removed at s5: gap b3->b5 at stops 5,6,10,15,19  NC [1202, 1243, 1329, 1421, 1494]  EH [1202, 1243, 1329, 1412, 1330]
+  EH smaller than NC by [0, 0, 0, 0, 0, 8, 10, 10, 11, 9, 127, 133, 146, 164] (stops 6-19)
+  EH holds b3 at control stops 0,5,10,15: [0.0, 0.0, np.float64(6.6), 120.0] | b3 arrives at s5/s10/s15: [2857, 3374, 3909]
+  EH holds b5 at control stops 0,5,10,15: [0.0, 0.0, 0.0, 0.0]  
