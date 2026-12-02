@@ -14,7 +14,7 @@ from pptx.opc.packuri import PackURI
 from pptx.oxml.ns import qn
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, os.path.join(ROOT, '02_Poster_Content')); import poster_text as t
-EX = os.path.join(ROOT, '03_Figure_Redesigns', 'exports'); OUT = os.path.join(ROOT, '05_Final_Poster', 'B3_Research_Poster_A1_DRAFT_v3.pptx')
+EX = os.path.join(ROOT, '03_Figure_Redesigns', 'exports'); OUT = os.path.join(ROOT, '05_Final_Poster', 'B3_Research_Poster_A1_DRAFT_v3T.pptx')
 W, H, M, GAP = 841, 594, 20, 15; SIDE, MID = 218, 335
 NAVY, INK, MUTE, PALE, WHITE = '1F3B63', '1F2933', '555B64', 'EAF0F8', 'FFFFFF'
 LS = 1.0                                   # line spacing (PowerPoint sets Arial at about 1.19 x type size)
@@ -110,16 +110,16 @@ x1, x2, x3 = M, M + SIDE + GAP, M + SIDE + GAP + MID + GAP
 draw(x1, TOP, SIDE, [
  [('h', 'Why buses bunch', 38), ('f', 'F1_bunching', 'Drawing: three evenly spaced buses, then the same buses with two bunched together after a long gap.'), ('p', [(t.PROBLEM, False)], B)],
  [('h', 'Gap and objective', 38), ('p', [(t.GAP, False)], B), ('p', [('Objective: ', True), (t.OBJECTIVE, False)], B)],
- [('h', 'How we tested it', 38), ('f', 'F2_workflow', 'Method: the same random start, a SUMO simulation, No Control and Forward Headway, then paired tests.')],
+ [('h', 'How we tested it', 38), ('f', 'F2_workflow', 'Method: the same random start, a SUMO simulation, three rules (No Control, Forward Headway, Even Headway), then paired tests.')],
 ], 'Left', BOT)
 yb = TOP + block_h(('h', t.MAIN_H, 40), MID) + block_h(('f', 'F3_main_result'), MID) + block_h(('p', [(t.MAIN_C, False)], CAP), MID)
-draw(x2, TOP, MID, [[('h', t.MAIN_H, 40), ('f', 'F3_main_result', f"Simulation results: ideal-day headway CV for 30 matched runs. Averages: No Control {n['cv_mean']['base']['NC']:.3f}, Forward Headway {n['cv_mean']['base']['FH']:.3f}. A side panel shows changes in waiting and bus trip time."), ('p', [(t.MAIN_C, False)], CAP, MUTE)]], 'Middle top', yb)
+draw(x2, TOP, MID, [[('h', t.MAIN_H, 40), ('f', 'F3_main_result', f"Simulation results: ideal-day headway CV for 30 matched runs. Averages: No Control {n['cv_mean']['base']['NC']:.3f}, Forward Headway {n['cv_mean']['base']['FH']:.3f}, Even Headway {n['cv_mean']['base']['EH']:.3f}. A side panel shows changes in waiting and bus trip time."), ('p', [(t.MAIN_C, False)], CAP, MUTE)]], 'Middle top', yb)
 w2 = (MID - GAP)/2
 def h_sub(hd, fg, cp): return block_h(('h', hd, 32), w2) + block_h(('f', fg), w2) + block_h(('p', [(cp, False)], CAP), w2)
 print('middle: top block ends', round(yb), 'sub blocks need', round(h_sub(t.F4_H, 'F4_stress_tests', t.F4_C)), round(h_sub(t.F5_H, 'F5_breakdown_example', t.F5_C)), 'space', round(BOT - yb))
 ys = BOT - max(h_sub(t.F4_H, 'F4_stress_tests', t.F4_C), h_sub(t.F5_H, 'F5_breakdown_example', t.F5_C))
 hh = max(block_h(('h', t.F4_H, 32), w2), block_h(('h', t.F5_H, 32), w2))
-for x, hd, fg, cp, alt, nm in ((x2, t.F4_H, 'F4_stress_tests', t.F4_C, f"Simulation results: Forward Headway's cut in headway CV against No Control. Ideal day: {q('base','FH'):.0f}%. 25% slowdown: {q('w250','FH'):.0f}%. One bus removed: {q('B1','FH'):.0f}%.", 'Middle left'),
+for x, hd, fg, cp, alt, nm in ((x2, t.F4_H, 'F4_stress_tests', t.F4_C, f"Simulation results: cut in headway CV against No Control. Ideal day: FH {q('base','FH'):.0f}%, EH {q('base','EH'):.0f}%. 25% slowdown: {q('w250','FH'):.0f}% and {q('w250','EH'):.0f}%. One bus removed: {q('B1','FH'):.0f}% and {q('B1','EH'):.0f}%.", 'Middle left'),
         (x2 + w2 + GAP, t.F5_H, 'F5_breakdown_example', t.F5_C, f"One example run: after a bus is removed at stop 6, the gap between the buses on either side is {n['example_gap_s']['6']/60:.1f} minutes at stop 7 and {n['example_gap_s']['19']/60:.1f} minutes at stop 20.", 'Middle right')):
     text(x, ys, w2, hh - 3, [[(hd, True)]], 32, nm + ' heading', col=NAVY); fh = picture(fg, x, ys + hh, w2, alt)
     text(x, ys + hh + fh + 3, w2, block_h(('p', [(cp, False)], CAP), w2) - 3, [[(cp, False)]], CAP, nm + ' caption', col=MUTE)

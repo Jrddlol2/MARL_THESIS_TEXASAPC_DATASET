@@ -2,10 +2,8 @@
 
 **This is a draft. Please don't cite or submit it yet.**
 
-- The results come from simulator build **v3**. It uses an outdated travel-time table, which sets when riders arrive.
-  Results may change when the table is updated, especially at 25% slowdown.
-- The results cover only two rule-based controllers: No Control (NC) and Forward Headway (FH).
-  Even Headway (EH) was also tested. Its results are left out because it directly uses the outdated table.
+- The results come from simulator build **v3T**: the dwell fix plus the re-measured travel-time table (chosen 2 December 2026).
+- The results cover only the rule-based controllers: No Control (NC), Forward Headway (FH) and Even Headway (EH).
   **No MARL results are shown, and there are no final ones yet.** The MARL drawing shows a planned design.
 - All results come from tests on a synthetic corridor. Real routes may differ.
 
@@ -28,9 +26,9 @@ Run these in PowerShell from this folder:
 
     python 03_Figure_Redesigns/make_figures.py
     python 04_Poster_Design/build_poster.py
-    $d = "$PWD\05_Final_Poster\B3_Research_Poster_A1_DRAFT_v3"
+    $d = "$PWD\05_Final_Poster\B3_Research_Poster_A1_DRAFT_v3T"
     powershell -NoProfile -ExecutionPolicy Bypass -File 04_Poster_Design\export_pdf.ps1 "$d.pptx" "$d.pdf"
 
 These steps use the saved files in `data/`, and replace the figures, `.pptx` and `.pdf`.
-`poster_data.py` **can't run from this folder alone**. It also needs SUMO, the v3 simulator and its full results,
+`poster_data.py` **can't run from this folder alone**. It also needs SUMO, the v3T simulator and its full results,
 and a separate statistics file. Those simulator and statistics files are not included here.

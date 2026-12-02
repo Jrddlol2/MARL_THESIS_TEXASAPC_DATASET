@@ -41,7 +41,7 @@ def f2(w=218, h=131):
         box(ax, 0, y, w, hh); ax.text(6, y + hh/2, head, va='center', ha='left', fontsize=24, fontweight='bold', color=NAVY, linespacing=1.1); ax.text(62, y + hh/2, sub, va='center', ha='left', fontsize=22, linespacing=1.15)
     step(107, 24, 'Same start', 'Every rule gets the same riders,\ntraffic and disturbances.')
     step(75, 24, 'Simulate', 'SUMO [3]: 20 stops, 10 buses, 10-min\nplanned gap, 2-min hold limit at 4 stops')
-    for k, (c, t) in enumerate((('NC', 'Never\nholds'), ('FH', 'Uses the\ngap ahead [1]'), ('EH', 'Also tested [2];\nresults left out'))):
+    for k, (c, t) in enumerate((('NC', 'Never\nholds'), ('FH', 'Uses the\ngap ahead [1]'), ('EH', 'Balances gaps on\nboth sides [2]'))):
         ww = (56, 70, 82)[k]; x = (1, 61, 135)[k]
         box(ax, x, 32, ww, 35, fc='white', ec=COL[c], lw=3); ax.plot(x + 7, 60.5, MK[c], color=COL[c], ms=15)
         ax.text(x + 13, 60.5, {'NC': 'No Control', 'FH': 'Forward (FH)', 'EH': 'Even (EH)'}[c], va='center', ha='left', fontsize=22, fontweight='bold'); ax.text(x + ww/2, 44, t, ha='center', va='center', fontsize=22, linespacing=1.1)
@@ -50,37 +50,38 @@ def f2(w=218, h=131):
     for x in (29, 96, 176): arrow(ax, (x, 75), (x, 67.8)); arrow(ax, (x, 31.4), (x, 24.3))
     save(f, 'F2_workflow')
 
-def f3(w=335, h=121):
-    d = pd.read_csv(os.path.join(DATA, 'fig3_paired_runs.csv')).set_index('seed'); R = ['NC', 'FH']
-    f = fig(w, h); ax = f.add_axes([.082, .18, .48, .70]); xs = np.arange(2)
+def f3(w=335, h=145):
+    d = pd.read_csv(os.path.join(DATA, 'fig3_paired_runs.csv')).set_index('seed'); R = ['NC', 'FH', 'EH']
+    f = fig(w, h); ax = f.add_axes([.082, .15, .48, .75]); xs = np.arange(3)
     for _, r in d.iterrows(): ax.plot(xs, r[R], color='#B4BBC5', lw=1.1, alpha=.75, zorder=1)
     for i, c in enumerate(R):
         ax.scatter([i]*30, d[c], s=34, color=COL[c], alpha=.45, lw=0, zorder=2); m = N['cv_mean']['base'][c]; lo, hi = N['cv_mean_ci']['base'][c]
-        ax.plot([i + .1]*2, [lo, hi], color=INK, lw=4, zorder=3, solid_capstyle='butt'); ax.plot(i + .1, m, MK[c], color=COL[c], ms=19, mec='white', mew=2, zorder=4)
+        ax.plot([i + .13]*2, [lo, hi], color=INK, lw=4, zorder=3, solid_capstyle='butt'); ax.plot(i + .13, m, MK[c], color=COL[c], ms=19, mec='white', mew=2, zorder=4)
         for z, fx in ((5, dict(path_effects=[pe.Stroke(linewidth=4, foreground='white')])), (6, {})):   # white outline, then real text on top
-            ax.text(i + .165, m, f'{m:.3f}', va='center', ha='left', fontsize=26, fontweight='bold', zorder=z, **fx)
-    ax.set_xlim(-.35, 1.5); ax.set_ylim(0, np.ceil(d[R].values.max()*20)/20); ax.set_xticks(xs, [NAME[c] for c in R], fontsize=22, linespacing=1.05); ax.tick_params(axis='y', labelsize=22, pad=6); ax.tick_params(axis='x', pad=8)
+            ax.text(i + .22, m, f'{m:.3f}', va='center', ha='left', fontsize=26, fontweight='bold', zorder=z, **fx)
+    ax.set_xlim(-.42, 2.62); ax.set_ylim(0, np.ceil(d[R].values.max()*20)/20); ax.set_xticks(xs, [NAME[c] for c in R], fontsize=22, linespacing=1.05); ax.tick_params(axis='y', labelsize=22, pad=6); ax.tick_params(axis='x', pad=8)
     ax.yaxis.set_major_locator(mpl.ticker.MultipleLocator(.1)); ax.grid(axis='y', color=GRID, lw=1.2); ax.set_axisbelow(True); ax.set_title('Headway CV (lower = more even)', loc='left', fontsize=S, fontweight='bold', color=NAVY, pad=12)
-    b = f.add_axes([.69, .18, .295, .70]); b.set_title('Change against No Control', loc='left', x=-.36, fontsize=S, fontweight='bold', color=NAVY, pad=12)
-    rows = [('wait_s', 'FH', 3.6), ('travel_s', 'FH', 1.0)]
+    b = f.add_axes([.69, .15, .295, .75]); b.set_title('Change against No Control', loc='left', x=-.36, fontsize=S, fontweight='bold', color=NAVY, pad=12)
+    rows = [('wait_s', 'FH', 4.0), ('wait_s', 'EH', 3.1), ('travel_s', 'FH', 1.4), ('travel_s', 'EH', .5)]
     b.axvline(0, color=INK, lw=2)
     for m, c, y in rows:
         q = N['change']['base'][m][c]; b.plot([q['lo'], q['hi']], [y]*2, color=INK, lw=4, solid_capstyle='butt'); b.plot(q['change'], y, MK[c], color=COL[c], ms=14, mec='white', mew=1.5)
-        b.text(-4.0, y, c, va='center', ha='left', fontsize=S, clip_on=False); b.text(q['change'] + (1.1 if m == 'wait_s' else 0), y + .22, (f"{q['change']:+.1f}%" if abs(q['change']) >= .05 else '0.0%').replace('-', '−'), ha='center', va='bottom', fontsize=22, fontweight='bold')
-    for y, t in ((4.75, 'Average waiting'), (2.15, 'Bus trip time')): b.text(-4.0, y, t, ha='left', va='center', fontsize=S, clip_on=False, zorder=6, bbox=dict(fc='white', ec='none', pad=2))
+        b.text(-4.0, y, c, va='center', ha='left', fontsize=S, clip_on=False); b.text(q['change'] + (1.3 if c == 'FH' and m == 'wait_s' else 0), y + .22, f"{q['change']:+.1f}%".replace('-', '−'), ha='center', va='bottom', fontsize=22, fontweight='bold')
+    for y, t in ((4.95, 'Average waiting'), (2.35, 'Bus trip time')): b.text(-4.0, y, t, ha='left', va='center', fontsize=S, clip_on=False, zorder=6, bbox=dict(fc='white', ec='none', pad=2))
     b.set_ylim(0, 5.4); b.set_xlim(-3, 5.2); b.set_yticks([]); b.spines['left'].set_visible(False); b.set_xticks([-2, 0, 2, 4], ['−2%', '0', '+2%', '+4%'], fontsize=22); b.grid(axis='x', color=GRID, lw=1.2); b.set_axisbelow(True); b.tick_params(axis='x', pad=8)
     save(f, 'F3_main_result')
 
 def f4(w=160, h=108):
     d = pd.read_csv(os.path.join(DATA, 'fig4_cv_cut.csv')); f = fig(w, h); ax = f.add_axes([.135, .30, .85, .57])
     for i, s in enumerate(('base', 'w250', 'B1')):
-        for c, dx in (('FH', 0),):
+        for c, dx in (('FH', -.23), ('EH', .23)):
             r = d[(d.case == s) & (d.rule == c)].iloc[0]; ax.plot([i + dx]*2, [r.lo, r.hi], color=INK, lw=4, solid_capstyle='butt'); ax.plot(i + dx, r.cut_pct, MK[c], color=COL[c], ms=13, mec='white', mew=1.5)
             ax.text(i + dx, r.hi + 1.2, f'{r.cut_pct:.0f}%', ha='center', va='bottom', fontsize=22, fontweight='bold')
     nc = d.drop_duplicates('case').set_index('case').nc_cv
     ax.set_xticks(range(3), [f'{t}\nNC: {nc[s]:.3f}' for s, t in (('base', 'Ideal\nday'), ('w250', '25%\nslowdown'), ('B1', 'One bus\nremoved'))], fontsize=22, linespacing=1.1)
     ax.set_xlim(-.5, 2.5); ax.set_ylim(0, 60); ax.set_yticks([0, 20, 40, 60], ['0%', '20%', '40%', '60%'], fontsize=22); ax.grid(axis='y', color=GRID, lw=1.2); ax.set_axisbelow(True); ax.tick_params(axis='both', pad=6)
-    ax.set_title('FH’s cut in headway CV', loc='left', fontsize=S, fontweight='bold', color=NAVY, pad=10)
+    ax.set_title('Cut in headway CV', loc='left', fontsize=S, fontweight='bold', color=NAVY, pad=10)
+    for x, c in ((1.5, 'FH'), (2.05, 'EH')): ax.plot(x, 52, MK[c], color=COL[c], ms=15, mec='white', mew=1.5); ax.text(x + .12, 52, c, va='center', fontsize=S)
     save(f, 'F4_stress_tests')
 
 def f5(w=160, h=108):
