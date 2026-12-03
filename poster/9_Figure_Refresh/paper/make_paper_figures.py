@@ -126,7 +126,7 @@ def fig4():
     import pandas as pd
     T = pd.read_csv(os.path.join(HERE, '..', '00_input', 'timespace', 'timespace_clean_probe_v3T.csv'))
     gone, ahead, behind = 'b4', 'b3', 'b5'
-    fig, axes = plt.subplots(1, 2, figsize=(W, 2.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(W, 2.35), sharey=True)
     PLOTTED['fig4'] = {}
     for ax, ctrl, k, name in ((axes[0], 'NC', 'a', 'No control'), (axes[1], 'EH', 'b', 'Even headway')):
         R = T[T.controller == ctrl]
@@ -143,9 +143,10 @@ def fig4():
             if bus not in (gone, ahead, behind):
                 t, y = path(bus); ax.plot(t, y, color=st.LIGHT, lw=S['line'] * 0.7, zorder=1)
         ta, ya = path(ahead); tb, yb = path(behind)
-        ax.fill_betweenx(ya, ta, np.interp(ya, yb, tb), color=st.LIGHT, alpha=0.35, lw=0, zorder=0)
-        ax.plot(ta, ya, color=st.INK, lw=S['line'], zorder=3)
-        ax.plot(tb, yb, color=st.INK, lw=S['line'], zorder=3)
+        c = st.COL[ctrl]                                      # the rule's colour, as in every other figure
+        ax.fill_betweenx(ya, ta, np.interp(ya, yb, tb), color=c, alpha=0.15, lw=0, zorder=0)
+        ax.plot(ta, ya, color=c, lw=S['line'] * 1.2, zorder=3)
+        ax.plot(tb, yb, color=c, lw=S['line'] * 1.2, zorder=3)
         tg, yg = path(gone)
         ax.plot(tg, yg, color=st.INK, lw=S['line'], ls=(0, (2, 1.5)), zorder=3)
         ax.plot(tg[-1], yg[-1], 'x', color=st.INK, ms=S['ms'] * 1.3, mew=S['line'], zorder=4)
@@ -155,12 +156,14 @@ def fig4():
         ax.set_xlabel('Time (min)')
         ax.text(0.0, 1.02, f'({k}) {name}', transform=ax.transAxes, ha='left', va='bottom', fontsize=S['panel'])
     axes[0].set_ylabel('Stop')
-    h = [Line2D([], [], color=st.INK, lw=S['line'], label='Buses either side of the gap'),
+    h = [Line2D([], [], color=st.NC, lw=S['line'] * 1.2, label='Gap, No Control (NC)'),
+         Line2D([], [], color=st.EH, lw=S['line'] * 1.2, label='Gap, Even Headway (EH)'),
          Line2D([], [], color=st.INK, lw=S['line'], ls=(0, (2, 1.5)), marker='x', ms=S['ms'] * 1.3, mew=S['line'], markevery=[1],
                 label='Withdrawn bus'),
          Line2D([], [], color=st.LIGHT, lw=S['line'] * 0.7, label='Other buses')]
-    fig.legend(handles=h, loc='lower center', ncol=3, handlelength=1.8, columnspacing=0.8, bbox_to_anchor=(0.53, 0))
-    fig.subplots_adjust(left=0.11, right=0.985, top=0.91, bottom=0.27, wspace=0.08)
+    fig.legend(handles=h, loc='lower center', ncol=2, handlelength=1.8, columnspacing=1.5, labelspacing=0.3,
+               bbox_to_anchor=(0.54, 0))
+    fig.subplots_adjust(left=0.11, right=0.985, top=0.91, bottom=0.31, wspace=0.08)
     st.save(fig, os.path.join(OUT, 'fig4_breakdown_trajectories'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
 
 

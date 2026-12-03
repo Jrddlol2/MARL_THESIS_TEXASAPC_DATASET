@@ -5,7 +5,7 @@ PASS  fig2_surge_nc: Times New Roman only                   GKVAMJ+TimesNewRoman
 PASS  fig2_surge_nc: smallest text >= 7 pt                  smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
 PASS  fig3_surged_runs: Times New Roman only                FPAZXB+TimesNewRomanPS-ItalicMT, GQWLMU+TimesNewRomanPSMT
 PASS  fig3_surged_runs: smallest text >= 7 pt               smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
-PASS  fig4_breakdown_trajectories: Times New Roman only     GJLVTE+TimesNewRomanPSMT
+PASS  fig4_breakdown_trajectories: Times New Roman only     CGBFBD+TimesNewRomanPSMT
 PASS  fig4_breakdown_trajectories: smallest text >= 7 pt    smallest 7.0 pt, largest 8.0 pt
 PASS  fig5_waiting_ratio: Times New Roman only              FRCUFO+TimesNewRomanPSMT, GKVAMJ+TimesNewRomanPS-ItalicMT
 PASS  fig5_waiting_ratio: smallest text >= 7 pt             smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
@@ -29,7 +29,7 @@ PASS  R_breakdown: only palette colours
 PASS  fig1_surge_shapes: 3.35 in wide                       3.35 x 1.75 in
 PASS  fig2_surge_nc: 3.35 in wide                           3.35 x 2.75 in
 PASS  fig3_surged_runs: 3.35 in wide                        3.35 x 1.85 in
-PASS  fig4_breakdown_trajectories: 3.35 in wide             3.35 x 2.20 in
+PASS  fig4_breakdown_trajectories: 3.35 in wide             3.35 x 2.35 in
 PASS  fig5_waiting_ratio: 3.35 in wide                      3.35 x 2.30 in
 PASS  Fig. 1 numbers                                        {'f': 3.826, 'normal': 10.0, 'wide': 38.3, 'local': 60.0, 't0': 50.0, 't1': 110.0, 'end': 140.0}
 PASS  Fig. 2 numbers                                        
