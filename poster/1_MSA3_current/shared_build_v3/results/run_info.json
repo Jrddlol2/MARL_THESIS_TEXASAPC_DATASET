@@ -1,0 +1,20 @@
+{
+ "finished": "2026-12-01 21:16",
+ "runs": 1353,
+ "runs_retried": 0,
+ "minutes": 22.3,
+ "python": "3.12.0",
+ "sumo": "Eclipse SUMO sumo 1.27.1",
+ "md5": {
+  "controllers.py": "8126d9a9d5c22637e16415a881d7edb4",
+  "run_all.py": "4903f850a1fbdabc2317c950722e7c01",
+  "simulator/run.py": "170da0fe64db7008e53bb3804a773029",
+  "simulator/params.py": "c83e8c529825007b7fee23080edef508",
+  "simulator/passengers.py": "f8b8d94ea5b3f36680044721b0be8040",
+  "simulator/seeds.py": "3e0afbc6b354776c234099ae7a299e2f",
+  "simulator/net/corridor.net.xml": "ec7e15a5eebd35a1aeff967a7a5f40ff",
+  "simulator/net/busstops.add.xml": "6b0e791e1ef6f9918c16f7ce544fd83f",
+  "simulator/net/vtype.add.xml": "70071403ab054e853ef4a26a6876c5b2",
+  "simulator/net/tt.json": "89cca0d429f84197b8b2a111322bb398"
+ }
+}

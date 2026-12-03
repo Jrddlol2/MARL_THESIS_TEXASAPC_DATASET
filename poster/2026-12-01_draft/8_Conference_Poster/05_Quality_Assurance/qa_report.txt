@@ -1,0 +1,35 @@
+PASS  A1 portrait page (594 x 841 mm)  (594.0 x 841.0 mm)
+PASS  all text at least 15 mm from every edge  (left 20.0, top 19.5, right 21.3, bottom 18.4 mm)
+PASS  every font embedded  (BCDEEE+Arial-BoldMT, BCDFEE+ArialMT, BCDGEE+ArialMT, BCDHEE+Arial-BoldMT)
+PASS  only Arial used for text
+PASS  raster images = the two logos only (charts are vector)  (2 raster images)
+PASS  smallest text is 18 pt or more  (sizes used: [18, 22, 24, 26, 28, 34, 46])
+PASS  section present: Abstract
+PASS  section present: Keywords:
+PASS  section present: Introduction
+PASS  section present: Thesis objective:
+PASS  section present: This stage:
+PASS  section present: Research question:
+PASS  section present: Methodology
+PASS  section present: Data and Results
+PASS  section present: Conclusion
+PASS  section present: References
+PASS  thesis title present
+PASS  name present: Khalil T. Badal
+PASS  name present: Elijah David B. Lopez
+PASS  name present: Jared Asher N. Mananguit
+PASS  name present: Rence Joseph L. Marquez
+PASS  name present: Jose Anton M. Medenilla
+PASS  name present: Adviser: Asst. Prof. Kanny Krizzy D. Serrano, MSc
+PASS  5 keywords or fewer  (bus bunching; holding control; headway regularity; microscopic traffic simulation; multi-agent reinforcement learning)
+PASS  abstract 250 words or fewer  (123 words)
+PASS  conclusion answers both parts of the research question
+PASS  3 to 5 references  (5 references)
+PASS  references set smaller than body text  (references [18] pt, abstract [24] pt)
+PASS  every reference is cited, every citation has a reference  (cited: 1, 2, 3, 4, 5)
+PASS  all printed numbers match conference_numbers.json  (20 numbers checked)
+PASS  no overlapping text blocks  (0 overlaps)
+PASS  PPTX slide is 594 x 841 mm, one slide
+PASS  PPTX text runs all Arial  ({'Arial'})
+
+33/33 checks passed
