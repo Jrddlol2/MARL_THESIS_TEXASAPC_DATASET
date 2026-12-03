@@ -13,9 +13,10 @@ import matplotlib as mpl
 NC, FH, EH = '#000000', '#3B75AF', '#E1812C'     # one per rule
 LIGHT = '#B5B5B5'                                # comparison / baseline condition
 REF = '#000000'                                  # reference lines and their notes
+SURGE = '#C44E52'                                # disturbance applied (Fig. 3 only; not a rule colour)
 INK = '#000000'                                  # text, frame, error bars
 WHITE = '#FFFFFF'
-ALLOWED = {NC, FH, EH, LIGHT, REF, INK, WHITE}
+ALLOWED = {NC, FH, EH, LIGHT, REF, INK, WHITE, SURGE}
 
 COL = dict(NC=NC, FH=FH, EH=EH)
 MK = dict(NC='s', FH='o', EH='^')                # square, circle, triangle
@@ -52,9 +53,9 @@ def use(medium):
     return S
 
 
-def point(ax, x, y, rule, S, lo=None, hi=None, filled=True, **kw):
-    """One rule's point(s), optional 95% interval bars, in that rule's colour and marker."""
-    c = COL[rule]
+def point(ax, x, y, rule, S, lo=None, hi=None, filled=True, colour=None, **kw):
+    """One rule's point(s), optional 95% interval bars, in that rule's colour (or `colour`) and marker."""
+    c = colour or COL[rule]
     yerr = None if lo is None else [[a - b for a, b in zip(y, lo)], [b - a for a, b in zip(y, hi)]]
     return ax.errorbar(x, y, yerr=yerr, fmt=MK[rule], ms=S['ms'], color=c, mfc=c if filled else WHITE, mec=c,
                        mew=S['line'] * 0.8, ecolor=c, elinewidth=S['err'], capsize=S['cap'], capthick=S['err'], **kw)

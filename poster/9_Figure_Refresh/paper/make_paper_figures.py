@@ -117,20 +117,20 @@ def fig3():
         m0, m1 = b0.cv.mean(), x.cv.mean()
         lo0, hi0 = ci(lambda v: v.mean(1), b0.cv.values); lo1, hi1 = ci(lambda v: v.mean(1), x.cv.values)
         st.point(a, [i - 0.14], [m0], 'NC', S, lo=[lo0], hi=[hi0], filled=False, ls='none', zorder=3)
-        st.point(a, [i + 0.14], [m1], 'NC', S, lo=[lo1], hi=[hi1], ls='none', zorder=3)
+        st.point(a, [i + 0.14], [m1], 'NC', S, lo=[lo1], hi=[hi1], ls='none', zorder=3, colour=st.SURGE)
         sh = 100 * x.unfinished.sum() / x.n_riders.sum()
         slo, shi = ci(lambda u, n: 100 * u.sum(1) / n.sum(1), x.unfinished.values, x.n_riders.values)
-        st.point(b, [i], [sh], 'NC', S, lo=[slo], hi=[shi], ls='none', zorder=3)
+        st.point(b, [i], [sh], 'NC', S, lo=[slo], hi=[shi], ls='none', zorder=3, colour=st.SURGE)
         P['ideal'].append(round(m0, 3)); P['surged'].append(round(m1, 3)); P['below'].append(int((x.cv < b0.cv).sum()))
         P['share_surged'].append(round(sh, 1)); P['share_ideal'].append(round(100 * b0.unfinished.sum() / b0.n_riders.sum(), 3))  # caption only, not drawn
-    b.plot([0, 1, 2], P['share_surged'], color=st.NC, lw=S['line'], zorder=2)
+    b.plot([0, 1, 2], P['share_surged'], color=st.SURGE, lw=S['line'], zorder=2)
     a.set_ylim(0, 0.25); a.set_yticks([0, 0.05, 0.10, 0.15, 0.20, 0.25]); a.set_ylabel('Headway CV\n(lower = more even)')
     b.set_ylim(0, 80); b.set_yticks([0, 20, 40, 60, 80]); b.set_ylabel('Incomplete trips (%)')
     for ax, k in ((a, 'a'), (b, 'b')):
         ax.set_xticks([0, 1, 2]); ax.set_xticklabels([f'{SD} = {v}' for v in (1, 2, 3)]); ax.set_xlim(-0.5, 2.5)
         ax.text(0.0, 1.02, f'({k})', transform=ax.transAxes, ha='left', va='bottom', fontsize=S['panel'])
     h = [Line2D([], [], ls='none', marker='s', ms=S['ms'], mfc='white', mec=st.NC, mew=S['line'] * 0.8, label='Same seeds, no surge'),
-         Line2D([], [], ls='none', marker='s', ms=S['ms'], color=st.NC, label='Surge applied')]
+         Line2D([], [], ls='none', marker='s', ms=S['ms'], color=st.SURGE, label='Surge applied')]
     fig.legend(handles=h, loc='lower center', ncol=2, columnspacing=1.5, bbox_to_anchor=(0.55, 0))
     fig.subplots_adjust(left=0.15, right=0.985, top=0.90, bottom=0.24, wspace=0.45)
     st.save(fig, os.path.join(OUT, 'fig3_surge'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
