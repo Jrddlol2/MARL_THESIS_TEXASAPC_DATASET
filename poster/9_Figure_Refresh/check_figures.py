@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import b3_figstyle as st
 
 CHK = os.path.join(HERE, 'checks'); os.makedirs(CHK, exist_ok=True)
-PAPER = ['fig1_surge_shapes', 'fig2_surge_nc', 'fig3_surged_runs', 'fig4_breakdown_trajectories', 'fig5_waiting_ratio']
+PAPER = ['fig1_surge_shapes', 'fig2_cv_cut', 'fig3_surge', 'fig4_breakdown_trajectories', 'fig5_waiting_ratio']
 POSTER = ['M_workflow', 'R_advantage', 'R_surge', 'R_breakdown']
 res = []
 def ok(name, cond, note=''): res.append((name, bool(cond), note))
@@ -62,18 +62,23 @@ for n in PAPER:
 # 5. plotted numbers = the numbers in the old figures (taken from the group's scripts' printed values / poster JSON)
 P = json.load(open(os.path.join(HERE, 'paper', 'out', 'plotted_values.json')))
 ok('Fig. 1 numbers', P['fig1']['wide'] == 38.3 and P['fig1']['local'] == 60 and round(P['fig1']['f'], 1) == 3.8, str(P['fig1']))
-ok('Fig. 2 numbers', P['fig2']['base_cv'] == .185 and P['fig2']['cv'] == [.138, .138, .146, .15, .141, .138]
-   and P['fig2']['unfinished'] == [604, 1510, 2453, 56, 210, 735])
-ok('Fig. 3 numbers', P['fig3']['surged'] == [.09, .09, .106] and P['fig3']['below'] == [14, 14, 13] and P['fig3']['p_holm'] == [.003, .001, .01])
-import csv
-D = {(r['setting'], r['controller']): r for r in csv.DictReader(open(os.path.join(HERE, '00_input', 'conference_paper_figures', 'rerun_v3', 'degradation.csv')))
+import csv as _csv
+ADV = {(r['case'], r['rule']): float(r['cut_pct']) for r in _csv.DictReader(open(os.path.join(HERE, '00_input', 'conference_data', 'fig_b_advantage.csv')))}
+ok('Fig. 2 numbers = fig_b_advantage.csv (46.7/44.6 ideal, 3.3-9.2 combined)', P['fig2']['FH'][0] == 46.7 and P['fig2']['EH'][0] == 44.6
+   and all(abs(P['fig2'][c][k] - ADV[(s, c)]) < .05 for c in ('FH', 'EH') for k, s in enumerate(['base', 'w250', 'B1', 'B3', 'moderate', 'severe']))
+   and min(P['fig2']['FH'][4:] + P['fig2']['EH'][4:]) == 3.3 and max(P['fig2']['FH'][4:] + P['fig2']['EH'][4:]) == 9.2, str(P['fig2']))
+ok('Fig. 3 numbers = paper text (CV .183 -> .090/.090/.106; 14/14/13 of 15; 31.6/52.3/63.7%)',
+   P['fig3']['ideal'] == [.183, .183, .183] and P['fig3']['surged'] == [.09, .09, .106] and P['fig3']['below'] == [14, 14, 13]
+   and P['fig3']['share_surged'] == [31.6, 52.3, 63.7], str(P['fig3']))
+D = {(r['setting'], r['controller']): r for r in _csv.DictReader(open(os.path.join(HERE, '00_input', 'conference_paper_figures', 'rerun_v3', 'degradation.csv')))
      if r['build'] == 'v3T' and r['metric'] == 'wait_s'}
 ok('Fig. 4 gaps = paper text (1,243 / 1,494 / 1,330 s)', P['fig4']['NC'] == {'gap_after': 1243, 'gap_end': 1494} and P['fig4']['EH']['gap_end'] == 1330, str(P['fig4']))
-ok('Fig. 5 numbers = degradation.csv', all([round(float(D[(s, c)][k]), 2) for k in ('ratio', 'lo', 'hi')] == list(P['fig5'][c][i])
-   for c in st.ORDER for i, s in enumerate(['global_sd3', 'local_50', 'w250', 'B1', 'B3', 'severe'])))
+ok('Fig. 5 numbers = degradation.csv (all but the surge, which is surged runs only)', all([round(float(D[(s, c)][k]), 2) for k in ('ratio', 'lo', 'hi')] == list(P['fig5'][c][i])
+   for c in st.ORDER for i, s in enumerate(['global_sd3', 'local_50', 'w250', 'B1', 'B3', 'severe']) if s != 'global_sd3'))
+ok('Fig. 5 surged-run ratio at sigma_d = 3 (NC 5.87)', round(P['fig5']['NC'][0][0], 2) == 5.87, str({c: P['fig5'][c][0] for c in st.ORDER}))
 Q = json.load(open(os.path.join(HERE, 'poster', 'out', 'plotted_values.json')))
 N = json.load(open(os.path.join(HERE, '..', '8_Conference_Poster', '02_Data_and_Figures', 'data', 'conference_numbers.json'), encoding='utf8'))
-ok('Poster numbers', Q['R_surge']['unfinished_surged'] == [1207, 3019, 4904] and Q['R_breakdown'] == {'NC_end': 24.9, 'EH_end': 22.2}
+ok('Poster numbers', Q['R_surge']['unfinished_surged'] == [1207, 3019, 4904] and Q['R_surge']['share_surged'] == [31.6, 52.3, 63.7] and Q['R_breakdown'] == {'NC_end': 24.9, 'EH_end': 22.2}
    and Q['R_advantage']['FH'][0] == round(N['advantage']['base FH']['cut'], 1))
 
 # 6. contact sheet: colour, grayscale, deuteranopia (Machado et al. 2009, severity 1)

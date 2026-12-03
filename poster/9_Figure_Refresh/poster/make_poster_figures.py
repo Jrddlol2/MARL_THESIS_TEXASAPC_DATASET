@@ -94,13 +94,17 @@ def r_surge(w=W, h=100):
                               unfinished_surged=[round(v) for v in d.unfinished_surged])
     f = fig(w, h); a = f.add_axes([.125, 34 / h, .34, (h - 34 - 6) / h]); b = f.add_axes([.645, 34 / h, .34, (h - 34 - 6) / h])
     for i in x:
-        a.plot([i, i], [d.cv_surged[i], d.cv_no_surge[i]], color=st.LIGHT, lw=S['line'], zorder=1)
+        a.plot([i, i], [d.cv_surged[i], d.cv_no_surge[i]], color=st.INK, lw=S['ref'], zorder=1)
     st.point(a, x, d.cv_no_surge.tolist(), 'NC', S, filled=False, ls='none', zorder=3)
     st.point(a, x, d.cv_surged.tolist(), 'NC', S, ls='none', zorder=3)
     a.set_ylim(0, .25); a.set_yticks([0, .1, .2]); a.set_ylabel('Headway CV', fontsize=22)
-    st.point(b, x, d.unfinished_surged.tolist(), 'NC', S, ls='-', lw=S['line'], zorder=3)
-    b.set_ylim(0, 6000); b.set_yticks([0, 2000, 4000, 6000], ['0', '2,000', '4,000', '6,000'])
-    b.set_ylabel('Unfinished trips\nper run', fontsize=22)
+    # share of trips unfinished (pooled over the 15 surged runs), as the poster text and the paper's Fig. 3(b)
+    R = pd.read_csv(os.path.join(HERE, '..', '00_input', 'runs', 'all_runs.csv')); R = R[(R.experiment == 'E3') & (R.controller == 'NC')]
+    share = [100 * g.unfinished.sum() / g.n_riders.sum() for g in (R[(R.setting == f'global_sd{k}') & (R.surge_factor > 1)] for k in (1, 2, 3))]
+    PLOTTED['R_surge']['share_surged'] = [round(v, 1) for v in share]
+    st.point(b, x, share, 'NC', S, ls='-', lw=S['line'], zorder=3)
+    b.set_ylim(0, 80); b.set_yticks([0, 20, 40, 60, 80])
+    b.set_ylabel('Trips\nunfinished (%)', fontsize=22)
     for ax in (a, b):
         ax.set_xticks(x, [f'{SD} = {k}' for k in (1, 2, 3)]); ax.set_xlim(-.5, 2.5)
     h_ = [Line2D([], [], ls='none', marker='s', ms=S['ms'], mfc='white', mec=st.NC, mew=S['line'] * .8, label='Same seeds, no surge'),

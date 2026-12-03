@@ -38,7 +38,7 @@ z
    </g>
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="m037fddfe66" d="M 68.972923 -54.869143 
+     <path id="m1def96a8a3" d="M 68.972923 -54.869143 
 L 54.58103 -54.869143 
 L 54.965903 -54.869143 
 L 55.607356 -59.703429 
@@ -124,7 +124,7 @@ z
 "/>
     </defs>
     <g clip-path="url(#p7476832c97)">
-     <use xlink:href="#m037fddfe66" x="0" y="169.2" style="fill: #555555; fill-opacity: 0.15"/>
+     <use xlink:href="#m1def96a8a3" x="0" y="169.2" style="fill-opacity: 0.15"/>
     </g>
    </g>
    <g id="line2d_1">
@@ -1156,7 +1156,7 @@ L 75.760672 27.313714
 L 76.343812 27.313714 
 L 76.996929 22.479429 
 L 78.081569 22.479429 
-" clip-path="url(#p7476832c97)" style="fill: none; stroke: #555555; stroke-width: 1.2; stroke-linecap: square"/>
+" clip-path="url(#p7476832c97)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_25">
     <path d="M 68.588051 114.330857 
@@ -1199,7 +1199,7 @@ L 92.974963 27.313714
 L 93.768033 27.313714 
 L 94.42115 22.479429 
 L 95.739046 22.479429 
-" clip-path="url(#p7476832c97)" style="fill: none; stroke: #555555; stroke-width: 1.2; stroke-linecap: square"/>
+" clip-path="url(#p7476832c97)" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_26">
     <path d="M 61.590372 114.330857 
@@ -2349,7 +2349,7 @@ z
     <path d="M 51.520422 151.828516 
 L 57.820422 151.828516 
 L 64.120422 151.828516 
-" style="fill: none; stroke: #555555; stroke-width: 1.2; stroke-linecap: square"/>
+" style="fill: none; stroke: #000000; stroke-width: 1.2; stroke-linecap: square"/>
    </g>
    <g id="text_17">
     <!-- Gap, No Control (NC) -->

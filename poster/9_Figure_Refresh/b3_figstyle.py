@@ -10,9 +10,9 @@ The master copy is 9_Figure_Refresh/b3_figstyle.py; paper/ and poster/ hold iden
 import matplotlib as mpl
 
 # ---- the only colours allowed in any figure -------------------------------------------
-NC, FH, EH = '#555555', '#3B75AF', '#E1812C'     # one per rule
+NC, FH, EH = '#000000', '#3B75AF', '#E1812C'     # one per rule
 LIGHT = '#B5B5B5'                                # comparison / baseline condition
-REF = '#8C8C8C'                                  # reference lines and their notes
+REF = '#000000'                                  # reference lines and their notes
 INK = '#000000'                                  # text, frame, error bars
 WHITE = '#FFFFFF'
 ALLOWED = {NC, FH, EH, LIGHT, REF, INK, WHITE}

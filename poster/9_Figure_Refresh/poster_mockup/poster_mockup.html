@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B3 Poster Mockup</title>
+<!-- Content mockup of the A1 portrait poster (841 x 1189 mm) at 2 px per mm. Figures are the paper figures, unchanged. -->
+<style>
+  :root { --navy: #1c3e66; --ink: #000; --muted: #333; --rule: #1c3e66; --pale: #eef2f7; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fff; }
+  .poster { width: 1682px; height: 2378px; padding: 34px 40px 30px; font-family: 'Times New Roman', Times, serif;
+            color: var(--ink); font-size: 20.5px; line-height: 1.32; display: flex; flex-direction: column; }
+  header { text-align: center; border-bottom: 4px solid var(--navy); padding-bottom: 16px; position: relative; }
+  .logo { position: absolute; top: 4px; width: 120px; height: 120px; border: 2px dashed #9aa; color: #889;
+          font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .logo.l { left: 10px; } .logo.r { right: 10px; }
+  .inst { font-size: 21px; line-height: 1.3; }
+  h1 { font-size: 52px; line-height: 1.1; color: var(--navy); margin: 12px 0 10px; font-weight: bold; }
+  .authors { font-size: 23px; } .adv { font-size: 21px; font-weight: bold; margin-top: 4px; }
+  .abstract { background: var(--navy); color: #fff; padding: 14px 22px; margin-top: 16px; text-align: justify; font-size: 20px; }
+  .abstract b.h { color: #fff1c8; font-size: 25px; margin-right: 8px; }
+  .abstract .kw { margin-top: 6px; font-size: 18px; }
+  main { flex: 1; display: grid; grid-template-columns: 1.12fr 1fr 0.9fr; gap: 30px; margin-top: 18px; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  h2 { font-size: 34px; color: var(--navy); border-bottom: 2.5px solid var(--navy); padding-bottom: 2px; margin-bottom: 2px; }
+  h3 { font-size: 23.5px; color: var(--navy); margin-bottom: 4px; line-height: 1.2; }
+  p { text-align: justify; hyphens: auto; }
+  .box { }
+  ul { padding-left: 22px; } li { margin: 2px 0; }
+  .cap { font-size: 17.5px; color: var(--muted); text-align: justify; margin-top: 4px; line-height: 1.28; }
+  img { width: 100%; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  th, td { padding: 4px 6px; text-align: left; vertical-align: top; }
+  thead th { border-top: 2px solid #000; border-bottom: 1.2px solid #000; }
+  tbody tr:last-child td { border-bottom: 2px solid #000; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .eq { text-align: center; font-size: 20px; margin: 4px 0; }
+  .panel-letter { display: inline-block; width: 30px; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rule { border: 1.5px solid var(--navy); padding: 6px 8px; font-size: 17.5px; line-height: 1.25; }
+  .rule b { display: block; color: var(--navy); font-size: 19px; }
+  .concl p + p { margin-top: 8px; }
+  .refs { font-size: 15.5px; line-height: 1.25; }
+  .refs div { padding-left: 26px; text-indent: -26px; margin: 1px 0; }
+  .note { font-size: 16px; color: #666; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div class="logo l">UST logo</div><div class="logo r">Eng logo</div>
+  <div class="inst">University of Santo Tomas · Faculty of Engineering · Department of Electronics Engineering</div>
+  <h1>An Evaluation of Multi-Agent Reinforcement Learning<br>for Dynamic Bus Scheduling Under Non-Ideal Conditions</h1>
+  <div class="authors">Khalil T. Badal &nbsp;|&nbsp; Elijah David B. Lopez &nbsp;|&nbsp; Jared Asher N. Mananguit &nbsp;|&nbsp; Rence Joseph L. Marquez &nbsp;|&nbsp; Jose Anton M. Medenilla</div>
+  <div class="adv">Research Supervisor: Asst. Prof. Kanny Krizzy D. Serrano, MSc</div>
+  <div class="abstract">
+    <b class="h">Abstract</b>
+    Bus holding is the standard fix for bus bunching, but it is usually tested only on ideal days. This thesis will evaluate a multi-agent
+    reinforcement learning (MARL) controller under non-ideal conditions; this stage builds and stress-tests the baselines it must beat. On a 20-stop
+    SUMO corridor we compared No Control, Forward Headway and Even Headway holding under demand surges, weather slowdown and bus breakdowns
+    in 1,350 paired runs. Holding cut the headway coefficient of variation (CV) by 45–47% on an ideal day but by only 3–9% when all three
+    disturbances acted together. In the runs that received a corridor-wide surge, CV improved while up to 64% of trips went unfinished, so
+    regularity alone is not a safe measure of service, or a safe reward for MARL.
+    <div class="kw"><b>Keywords:</b> bus bunching, holding control, headway regularity, microscopic traffic simulation, multi-agent reinforcement learning</div>
+  </div>
+</header>
+
+<main>
+<!-- ============================ COLUMN 1: INTRODUCTION + METHODS ============================ -->
+<div class="col">
+  <h2>Introduction</h2>
+  <p>A late bus meets more waiting riders, dwells longer and falls further behind, while the bus behind it catches up, until the two
+  arrive together. Holding, briefly delaying a bus at a stop to restore spacing, is the standard remedy [1], and MARL is being proposed
+  to replace it [4]. Both are usually tested on ideal days: steady demand, normal speeds and a full fleet.</p>
+  <p><b>Thesis objective:</b> evaluate a MARL controller for dynamic bus scheduling under baseline and non-ideal conditions.
+  <b>This stage:</b> build and stress-test the rule-based baselines it must beat, and check the measure it would be trained on.</p>
+
+  <h2>Methodology</h2>
+  <div class="box">
+    <h3>1 &nbsp;Test corridor (SUMO [3])</h3>
+    <ul>
+      <li>20 evenly spaced stops; 10 buses, 10-min scheduled headway</li>
+      <li>1 rider/min/stop; 55 seats, so riders stay behind when a bus is full</li>
+      <li>Dwell time <i>d</i> = 2 + 3<i>b</i> + 2<i>a</i> s (<i>b</i> boarding, <i>a</i> alighting); 10% travel-time noise per link</li>
+      <li>Holding allowed at 4 evenly spaced stops, at most 2 min per hold</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>2 &nbsp;Three holding rules, one interface</h3>
+    <div class="rules">
+      <div class="rule"><b>No Control (NC)</b>Never holds</div>
+      <div class="rule"><b>Forward Headway (FH)</b>Gap ahead only, 25 s slack [1]</div>
+      <div class="rule"><b>Even Headway (EH)</b>Midway between bus ahead and behind [2]</div>
+    </div>
+    <div class="eq">EH: &nbsp;<i>T</i> = max{ min[ (<i>h</i><sub>b</sub> − <i>h</i><sub>f</sub>) / 2, <i>T</i><sub>max</sub> ], 0 }</div>
+  </div>
+  <div class="box">
+    <h3>3 &nbsp;Non-ideal conditions (each off by default, own random stream)</h3>
+    <table>
+      <thead><tr><th>Condition</th><th>How it is applied</th><th>Levels</th></tr></thead>
+      <tbody>
+        <tr><td>Corridor-wide surge</td><td>Arrivals at every stop × <i>f</i>, <i>f</i> ~ N(1, σ<sub>d</sub>) clipped to [1, 10], drawn once per run [4]</td><td>σ<sub>d</sub> = 1, 2, 3</td></tr>
+        <tr><td>Local event</td><td>+<i>X</i> riders per 10 min at 3 random stops for 1 h</td><td><i>X</i> = 10, 20, 50</td></tr>
+        <tr><td>Weather</td><td>Every bus runs at (1 − <i>s</i>) of normal speed [6]</td><td><i>s</i> = 3, 7.5, 10, 25%</td></tr>
+        <tr><td>Breakdown</td><td>A bus is withdrawn mid-route; its riders board the next bus</td><td>1 or 3 buses</td></tr>
+        <tr><td>All three</td><td>Moderate (σ<sub>d</sub> 2, 10%, 1 bus); severe (σ<sub>d</sub> 3, 25%, 3 buses)</td><td>2 cases</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box">
+    <img src="../paper/out/fig1_surge_shapes.png" alt="Fig. 1 surge shapes">
+    <div class="cap"><b>Fig. 1.</b> The two surge shapes (<i>f</i> = 3.8; <i>X</i> = 50). Half of the corridor-wide draws give <i>f</i> = 1 (no surge), so surge results use the 15 runs per level that received one.</div>
+  </div>
+  <div class="box">
+    <h3>4 &nbsp;Evaluation</h3>
+    <ul>
+      <li><b>15 settings × 3 rules × 30 seeds = 1,350 paired runs</b>; per seed, every rule sees the same riders, noise and disturbance</li>
+      <li><b>Measures:</b> headway CV, waiting, trip time, unfinished trips</li>
+      <li><b>Degradation</b> = disturbed ÷ ideal-day value, same rule</li>
+      <li><b>Statistics:</b> Friedman, paired Wilcoxon (Holm), bootstrap 95% CIs</li>
+      <li><b>Verified:</b> disturbance off = same output; reruns reproduce</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ COLUMN 2: RESULTS A-C ============================ -->
+<div class="col">
+  <h2>Results</h2>
+  <div class="box">
+    <h3>A. Ideal day: holding evens out gaps, at a cost</h3>
+    <table>
+      <thead><tr><th>Rule</th><th class="n">Headway CV</th><th class="n">Waiting (s)</th><th class="n">Trip time (s)</th></tr></thead>
+      <tbody>
+        <tr><td>No Control</td><td class="n">0.185</td><td class="n">334.7</td><td class="n">1,954</td></tr>
+        <tr><td>Forward Headway</td><td class="n">0.099 (−46.7%)</td><td class="n">333.8 (−0.3%)</td><td class="n">2,034 (+4.1%)</td></tr>
+        <tr><td>Even Headway</td><td class="n">0.102 (−44.6%)</td><td class="n">328.8 (−1.8%)</td><td class="n">1,996 (+2.2%)</td></tr>
+      </tbody>
+    </table>
+    <div class="cap">30 paired runs; brackets: change vs No Control. Both rules cut CV by 45–47% (<i>p</i> &lt; .001) and did not differ from each other (<i>p</i> = .105).
+    Waiting changed by 2% or less, while holding made in-bus trips 2–4% longer.</div>
+  </div>
+  <div class="box">
+    <h3>B. Holding's advantage shrinks under disturbance</h3>
+    <img src="../paper/out/fig2_cv_cut.png" alt="Fig. 2 CV cut">
+    <div class="cap"><b>Fig. 2.</b> Cut in headway CV vs No Control, 95% intervals. The cut falls from 45–47% on an ideal day to 3–9% with all three disturbances.
+    At a 25% slowdown EH's cut drops to 31% while FH keeps 45%, although the two were level on an ideal day.</div>
+  </div>
+  <div class="box">
+    <h3>C. During a surge, gaps look better while service fails</h3>
+    <img src="../paper/out/fig3_surge.png" alt="Fig. 3 surge">
+    <div class="cap"><b>Fig. 3.</b> No Control, the 15 surged runs per level vs the same seeds without a surge. (a) CV falls from 0.18 to 0.09–0.11, lower in 13–14 of 15 pairs
+    (Holm <i>p</i> ≤ .010). (b) Meanwhile 32–64% of trips go unfinished (0.03% without the surge). Likely cause: riders left behind by a full bus add no boarding time,
+    so dwell times vary less (exploratory split). Holding does not change this: 4,904 / 4,903 / 4,903 unfinished trips for NC / FH / EH at σ<sub>d</sub> = 3.</div>
+  </div>
+  <div class="box">
+    <h3>D. A removed bus leaves a gap holding cannot close</h3>
+    <img src="../paper/out/fig4_breakdown_trajectories.png" alt="Fig. 4 trajectories">
+    <div class="cap"><b>Fig. 4.</b> One clean run, bus withdrawn at stop 6 (×). The gap around it reaches 20.7 min at stop 7 and 24.9 min at the last stop under No Control.
+    EH ends it at 22.2 min: its holds (6.6 s at stop 10, then the 2-min cap at stop 15) are small next to a 20-min gap.</div>
+  </div>
+</div>
+
+<!-- ============================ COLUMN 3: RESULTS E + CONCLUSION ============================ -->
+<div class="col">
+  <div class="box">
+    <h3>E. Every disturbance raises waiting, for every rule alike</h3>
+    <img src="../paper/out/fig5_waiting_ratio.png" alt="Fig. 5 waiting ratio">
+    <div class="cap"><b>Fig. 5.</b> Mean waiting time over the same rule's ideal-day value; dashed line: no change. Waiting rises 1.10× at a 25% slowdown, 1.31× with one bus removed,
+    2.0× with three, 4.4–4.5× with all three (severe) and 5.9× in the surged runs. The three rules degrade by almost the same factor: holding moves gaps around but cannot add buses or seats.</div>
+  </div>
+
+  <h2>Conclusion</h2>
+  <div class="concl">
+    <p>Holding rules earn most of their benefit on the undisturbed corridor they are usually tested on. On an ideal day, forward- and even-headway holding cut
+    the headway CV by 45–47% at the price of 2–4% longer trips, but with demand surge, weather slowdown and breakdown acting together the cut falls to 3–9%,
+    and waiting time rises three- to four-and-a-half-fold for every rule alike. A breakdown shows the limit most clearly: a capped hold of two minutes cannot
+    close a twenty-minute gap, and no hold can replace a missing bus or add seats during a surge.</p>
+    <p>The surge runs expose a sharper problem for the next stage. In 13 to 14 of every 15 surged runs the CV fell below its own ideal-day value while up to
+    64% of trips went unfinished, because full buses leave riders behind and dwell times become more uniform. Headway regularity alone therefore cannot tell
+    a well-run corridor from a saturated one. The MARL controller this study prepares should be rewarded with a served-demand term alongside regularity,
+    as Zhao et al. [5] do, and evaluated on unfinished trips as well as the CV. Because the corridor is synthetic and uniform, these results rank the
+    controllers rather than predict field performance. Next, the MARL controller will be trained and compared with these baselines under the same
+    conditions (January to April 2027).</p>
+  </div>
+
+  <h2>References</h2>
+  <div class="refs">
+    <div>[1] C. F. Daganzo, Transp. Res. Part B, vol. 43, no. 10, pp. 913–921, 2009.</div>
+    <div>[2] J. Rodriguez et al., Transp. Res. Part C, vol. 155, 104308, 2023.</div>
+    <div>[3] P. A. Lopez et al., Proc. IEEE ITSC, pp. 2575–2582, 2018.</div>
+    <div>[4] J. Wang and L. Sun, Transp. Res. Part C, vol. 116, 102661, 2020.</div>
+    <div>[5] Y. Zhao, D. A. Ramli and M. C. Lim, AI 2022, LNAI 13728, pp. 586–598, 2022.</div>
+    <div>[6] R. Hranac et al., FHWA, Rep. FHWA-HOP-07-073, 2006.</div>
+  </div>
+</div>
+</main>
+</div>
+</body>
+</html>

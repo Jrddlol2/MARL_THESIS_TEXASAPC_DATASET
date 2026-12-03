@@ -1,5 +1,5 @@
-"""Conference paper Figs. 1-5, restyled (look only; the data are the same as the group's make_paper_figures_v3T.py
-and make_surge_map.py). Reads ../00_input/conference_paper_figures/{rerun_v3, simulator}. Writes out/*.pdf and *.png
+"""Conference paper Figs. 1-5 (restructured 3 Dec 2026, see README). Data: v3T all_runs.csv, the group's rerun_v3
+tables, the poster's fig_b_advantage.csv and the breakdown time-space trace, all copied into ../00_input. Writes out/*.pdf and *.png
 at the printed size, 3.35 in wide (IEEE single column).
 
     python make_paper_figures.py
@@ -60,7 +60,8 @@ def fig1():
     ax.plot([0, end], [wide, wide], color=st.NC, lw=S['line'], label='Corridor-wide surge')
     ax.plot([0, t0, t0, t1, t1, end], [normal, normal, local, local, normal, normal], color=st.NC, lw=S['line'],
             ls=(0, (4, 2)), label='Local event (3 stops)')
-    ax.plot([0, end], [normal, normal], color=st.LIGHT, lw=S['line'] * 1.6, label='Normal demand', zorder=1)
+    # normal level drawn only where the local event lifts the dashed line off it (elsewhere the dashed line IS normal)
+    ax.plot([t0, t1], [normal, normal], color=st.INK, lw=S['ref'], ls=(0, (1, 1.5)), label='Normal demand', zorder=1)
     ax.set_xlim(0, end); ax.set_xticks(range(0, 141, 20)); ax.set_xlabel('Time (min)')
     ax.set_ylim(0, 100); ax.set_yticks([0, 20, 40, 60, 80, 100]); ax.set_ylabel('Arrivals per stop\n(riders/10 min)')
     ax.legend(loc='upper left', handlelength=2.2, handletextpad=0.5, labelspacing=0.25)
@@ -68,56 +69,71 @@ def fig1():
     st.save(fig, os.path.join(OUT, 'fig1_surge_shapes'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
 
 
-# ------------------------------------------------------------------ Fig. 2: NC under surge levels
+# ------------------------------------------------------------------ Fig. 2: the headline -- holding's advantage by condition
 def fig2():
-    fam = (('global_sd1', 'global_sd2', 'global_sd3'), ('local_10', 'local_20', 'local_50'))
-    xs = ((0, 1, 2), (3.6, 4.6, 5.6))
-    lab = [f'{SD} = 1', f'{SD} = 2', f'{SD} = 3', '$X$ = 10', '$X$ = 20', '$X$ = 50']
-    base = mean('base', 'cv')
-    cv = [[mean(s, 'cv') for s in g] for g in fam]
-    unf = [[mean(s, 'unfinished') for s in g] for g in fam]          # mean over all 30 runs, as in the current paper
-    PLOTTED['fig2'] = dict(base_cv=round(base, 3), cv=[round(v, 3) for g in cv for v in g], unfinished=[round(v) for g in unf for v in g])
-
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.75), sharex=True)
-    for x, y in zip(xs, cv):
-        st.point(a, x, y, 'NC', S, ls='-', lw=S['line'], zorder=3)
-    st.ref_line(a, base, S, label='Undisturbed')
-    a.legend(loc='lower right', handlelength=2.2)
-    a.set_ylim(0, 0.24); a.set_yticks([0, 0.05, 0.10, 0.15, 0.20]); a.set_ylabel('Headway CV')
-    for x, y in zip(xs, unf):
-        st.point(b, x, y, 'NC', S, ls='-', lw=S['line'], zorder=3)
-    b.set_ylim(0, 3000); b.set_yticks([0, 1000, 2000, 3000]); b.set_yticklabels(['0', '1,000', '2,000', '3,000'])
-    b.set_ylabel('Incomplete trips\nper run')
-    b.set_xticks([v for g in xs for v in g]); b.set_xticklabels(lab); b.set_xlim(-0.5, 6.1)
-    b.text(1, -0.19, 'Corridor-wide surge', transform=b.get_xaxis_transform(), ha='center', va='top', fontsize=S['label'])
-    b.text(4.6, -0.19, 'Local event', transform=b.get_xaxis_transform(), ha='center', va='top', fontsize=S['label'])
-    st.panel(a, 'a', S); st.panel(b, 'b', S)
-    fig.align_ylabels((a, b))
-    fig.subplots_adjust(left=0.19, right=0.985, top=0.98, bottom=0.15, hspace=0.10)
-    st.save(fig, os.path.join(OUT, 'fig2_surge_nc'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
+    """Cut in headway CV against no control (FH, EH), 95% seed bootstrap; same numbers as poster Panel B."""
+    import pandas as pd
+    d = pd.read_csv(os.path.join(HERE, '..', '00_input', 'conference_data', 'fig_b_advantage.csv'))
+    cases = list(dict.fromkeys(d.case))
+    XL = {'base': 'Ideal\nday', 'w250': 'Weather\n25%', 'B1': '1 bus\nremoved', 'B3': '3 buses\nremoved',
+          'moderate': 'All three\nmoderate', 'severe': 'All three\nsevere'}
+    fig, ax = plt.subplots(figsize=(W, 1.95))
+    PLOTTED['fig2'] = {}
+    for c, dx in (('FH', -0.13), ('EH', 0.13)):
+        r = d[d.rule == c].set_index('case').loc[cases]
+        PLOTTED['fig2'][c] = [round(v, 1) for v in r.cut_pct]
+        st.point(ax, np.arange(len(cases)) + dx, r.cut_pct.tolist(), c, S, lo=r.lo.tolist(), hi=r.hi.tolist(), ls='none',
+                 label=st.NAME[c], zorder=3)
+    ax.set_xticks(range(len(cases))); ax.set_xticklabels([XL[c] for c in cases]); ax.set_xlim(-0.5, len(cases) - 0.5)
+    ax.set_ylim(0, 60); ax.set_yticks([0, 20, 40, 60]); ax.set_ylabel('Cut in headway CV\nvs no control (%)')
+    ax.legend(loc='upper right')
+    fig.subplots_adjust(left=0.16, right=0.985, top=0.97, bottom=0.20)
+    st.save(fig, os.path.join(OUT, 'fig2_cv_cut'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
 
 
-# ------------------------------------------------------------------ Fig. 3: surged runs vs same seeds
+# ------------------------------------------------------------------ Fig. 3: surged runs only, paired with the same seeds
+def surged_runs():
+    """NC runs that actually received a corridor-wide surge (f > 1), with the same seeds on the undisturbed day."""
+    import pandas as pd
+    R = pd.read_csv(os.path.join(HERE, '..', '00_input', 'runs', 'all_runs.csv'))
+    R = R[(R.experiment == 'E3') & (R.controller == 'NC')]
+    base = R[R.setting == 'base'].set_index('seed')
+    out = []
+    for k in (1, 2, 3):
+        x = R[(R.setting == f'global_sd{k}') & (R.surge_factor > 1)].set_index('seed').sort_index()
+        out.append((x, base.loc[x.index]))
+    return out
+
+
 def fig3():
-    rows = sorted(SPLIT, key=lambda r: r['setting'])
-    ideal = [float(r['ideal_same_seeds']) for r in rows]
-    surged = [float(r['surged_cv']) for r in rows]
-    PLOTTED['fig3'] = dict(ideal=[round(v, 3) for v in ideal], surged=[round(v, 3) for v in surged],
-                           below=[int(r['below_ideal']) for r in rows], p_holm=[round(float(r['p_holm']), 3) for r in rows])
-    x = np.arange(3)
-    fig, ax = plt.subplots(figsize=(W, 1.85))
-    for i in x:
-        ax.plot([i, i], [surged[i], ideal[i]], color=st.LIGHT, lw=S['line'], zorder=1)
-    st.point(ax, x, ideal, 'NC', S, filled=False, ls='none', zorder=3)
-    st.point(ax, x, surged, 'NC', S, ls='none', zorder=3)
-    ax.set_xticks(x); ax.set_xticklabels([f'{SD} = {k}' for k in (1, 2, 3)]); ax.set_xlim(-0.5, 2.5)
-    ax.set_xlabel('Corridor-wide surge level'); ax.set_ylabel('Headway CV')
-    ax.set_ylim(0, 0.25); ax.set_yticks([0, 0.05, 0.10, 0.15, 0.20, 0.25])
+    """Per level, the same 15 seeds without (open) and with (filled) the surge, side by side as in Figs. 2 and 5; bars are 95% percentile bootstrap intervals over seeds (10,000 resamples, generator seed 0)."""
+    runs = surged_runs()
+    rng = np.random.default_rng(0)
+    def ci(f, *cols):
+        i = rng.integers(0, len(cols[0]), (10000, len(cols[0]))); return np.percentile(f(*(c[i] for c in cols)), [2.5, 97.5])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.95))
+    P = PLOTTED['fig3'] = dict(ideal=[], surged=[], below=[], share_surged=[], share_ideal=[])
+    for i, (x, b0) in enumerate(runs):
+        m0, m1 = b0.cv.mean(), x.cv.mean()
+        lo0, hi0 = ci(lambda v: v.mean(1), b0.cv.values); lo1, hi1 = ci(lambda v: v.mean(1), x.cv.values)
+        st.point(a, [i - 0.14], [m0], 'NC', S, lo=[lo0], hi=[hi0], filled=False, ls='none', zorder=3)
+        st.point(a, [i + 0.14], [m1], 'NC', S, lo=[lo1], hi=[hi1], ls='none', zorder=3)
+        sh = 100 * x.unfinished.sum() / x.n_riders.sum()
+        slo, shi = ci(lambda u, n: 100 * u.sum(1) / n.sum(1), x.unfinished.values, x.n_riders.values)
+        st.point(b, [i], [sh], 'NC', S, lo=[slo], hi=[shi], ls='none', zorder=3)
+        P['ideal'].append(round(m0, 3)); P['surged'].append(round(m1, 3)); P['below'].append(int((x.cv < b0.cv).sum()))
+        P['share_surged'].append(round(sh, 1)); P['share_ideal'].append(round(100 * b0.unfinished.sum() / b0.n_riders.sum(), 1))
+    b.plot([0, 1, 2], P['share_surged'], color=st.NC, lw=S['line'], zorder=2)
+    a.set_ylim(0, 0.25); a.set_yticks([0, 0.05, 0.10, 0.15, 0.20, 0.25]); a.set_ylabel('Headway CV\n(lower = more even)')
+    b.set_ylim(0, 80); b.set_yticks([0, 20, 40, 60, 80]); b.set_ylabel('Incomplete trips (%)')
+    for ax, k in ((a, 'a'), (b, 'b')):
+        ax.set_xticks([0, 1, 2]); ax.set_xticklabels([f'{SD} = {v}' for v in (1, 2, 3)]); ax.set_xlim(-0.5, 2.5)
+        ax.text(0.0, 1.02, f'({k})', transform=ax.transAxes, ha='left', va='bottom', fontsize=S['panel'])
     h = [Line2D([], [], ls='none', marker='s', ms=S['ms'], mfc='white', mec=st.NC, mew=S['line'] * 0.8, label='Same seeds, no surge'),
          Line2D([], [], ls='none', marker='s', ms=S['ms'], color=st.NC, label='Surge applied')]
-    ax.legend(handles=h, loc='lower center', ncol=2, fontsize=S['tick'])
-    fig.subplots_adjust(left=0.17, right=0.985, top=0.96, bottom=0.22)
-    st.save(fig, os.path.join(OUT, 'fig3_surged_runs'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
+    fig.legend(handles=h, loc='lower center', ncol=2, columnspacing=1.5, bbox_to_anchor=(0.55, 0))
+    fig.subplots_adjust(left=0.15, right=0.985, top=0.90, bottom=0.24, wspace=0.45)
+    st.save(fig, os.path.join(OUT, 'fig3_surge'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
 
 
 # ------------------------------------------------------------------ Fig. 4: trajectories of the clean breakdown run
@@ -167,21 +183,34 @@ def fig4():
     st.save(fig, os.path.join(OUT, 'fig4_breakdown_trajectories'), kinds=('pdf', 'png', 'svg')); plt.close(fig)
 
 
+def surged_ratio(ctrl):
+    """Waiting-time ratio at sigma_d = 3 over the 15 surged runs only, against the same seeds undisturbed;
+    95% percentile bootstrap over seeds (10,000 resamples, generator seed 0), the method of degradation.csv."""
+    import pandas as pd
+    R = pd.read_csv(os.path.join(HERE, '..', '00_input', 'runs', 'all_runs.csv')); R = R[R.experiment == 'E3']
+    seeds = R[(R.setting == 'global_sd3') & (R.controller == 'NC') & (R.surge_factor > 1)].seed
+    get = lambda s: R[(R.setting == s) & (R.controller == ctrl) & R.seed.isin(seeds)].sort_values('seed').wait_s.values
+    b0, w = get('base'), get('global_sd3')
+    i = np.random.default_rng(0).integers(0, len(b0), (10000, len(b0)))
+    lo, hi = np.percentile(w[i].mean(1) / b0[i].mean(1), [2.5, 97.5])
+    return float(w.mean() / b0.mean()), float(lo), float(hi)
+
+
 # ------------------------------------------------------------------ Fig. 5: waiting time vs undisturbed day
 def fig5():
     settings = ['global_sd3', 'local_50', 'w250', 'B1', 'B3', 'severe']
-    lab = [f'Surge\n{SD} = 3', 'Local\n$X$ = 50', 'Weather\n25%', '1 bus\nremoved', '3 buses\nremoved', 'All three\nsevere']
+    lab = [f'Surged runs\n{SD} = 3', 'Local\n$X$ = 50', 'Weather\n25%', '1 bus\nremoved', '3 buses\nremoved', 'All three\nsevere']
     x = np.arange(len(settings))
     fig, ax = plt.subplots(figsize=(W, 2.3))
     PLOTTED['fig5'] = {}
     for k, c in enumerate(st.ORDER):
-        v = [ratio(s, 'wait_s', c) for s in settings]
+        v = [surged_ratio(c) if s == 'global_sd3' else ratio(s, 'wait_s', c) for s in settings]
         PLOTTED['fig5'][c] = [tuple(round(t, 2) for t in r) for r in v]
         st.point(ax, x + (k - 1) * 0.22, [r[0] for r in v], c, S, lo=[r[1] for r in v], hi=[r[2] for r in v],
                  ls='none', label=c, zorder=3)
     st.ref_line(ax, 1.0, S, label='Undisturbed')
     ax.set_xticks(x); ax.set_xticklabels(lab, fontsize=S['tick']); ax.set_xlim(-0.5, 5.5)
-    ax.set_ylim(0, 6); ax.set_yticks(range(7)); ax.set_ylabel('Waiting time ratio\n(disturbed / undisturbed)')
+    ax.set_ylim(0, 8); ax.set_yticks(range(0, 9, 2)); ax.set_ylabel('Waiting time ratio\n(disturbed / undisturbed)')
     hd, lb = ax.get_legend_handles_labels()
     ax.legend(hd[1:] + hd[:1], lb[1:] + lb[:1], loc='upper center', ncol=4, fontsize=S['tick'], bbox_to_anchor=(0.5, 1.0))
     fig.subplots_adjust(left=0.17, right=0.985, top=0.97, bottom=0.16)
