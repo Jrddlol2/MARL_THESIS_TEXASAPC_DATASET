@@ -15,7 +15,7 @@
 GitHub repo **Jrddlol2/MARL_THESIS_TEXASAPC_DATASET**, branch **`poster-draft-2026-12-01`**, folder **`poster/9_Figure_Refresh/paper/out/`**:
 https://github.com/Jrddlol2/MARL_THESIS_TEXASAPC_DATASET/tree/poster-draft-2026-12-01/poster/9_Figure_Refresh/paper/out
 
-> ⚠️ The current version (black No Control, new Figs 2/3/5) is only on GitHub after Jared pushes it. Until then, GitHub has an older set (commit `4752b1d`) with different file names. Check that `fig2_cv_cut.png` exists on the branch before using anything.
+> ✅ Current version pushed on 3 Dec 2026 (commit `636dedb` or later): black No Control, new Figs 2/3/5. If you see `fig2_surge_nc.png` or `fig3_surged_runs.png`, you have an old copy; pull again.
 
 To fetch with git (the repo may be private, so use `gh` or your own git login):
 
