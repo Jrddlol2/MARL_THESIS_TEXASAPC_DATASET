@@ -122,7 +122,7 @@ def fig3():
         slo, shi = ci(lambda u, n: 100 * u.sum(1) / n.sum(1), x.unfinished.values, x.n_riders.values)
         st.point(b, [i], [sh], 'NC', S, lo=[slo], hi=[shi], ls='none', zorder=3)
         P['ideal'].append(round(m0, 3)); P['surged'].append(round(m1, 3)); P['below'].append(int((x.cv < b0.cv).sum()))
-        P['share_surged'].append(round(sh, 1)); P['share_ideal'].append(round(100 * b0.unfinished.sum() / b0.n_riders.sum(), 1))
+        P['share_surged'].append(round(sh, 1)); P['share_ideal'].append(round(100 * b0.unfinished.sum() / b0.n_riders.sum(), 3))  # caption only, not drawn
     b.plot([0, 1, 2], P['share_surged'], color=st.NC, lw=S['line'], zorder=2)
     a.set_ylim(0, 0.25); a.set_yticks([0, 0.05, 0.10, 0.15, 0.20, 0.25]); a.set_ylabel('Headway CV\n(lower = more even)')
     b.set_ylim(0, 80); b.set_yticks([0, 20, 40, 60, 80]); b.set_ylabel('Incomplete trips (%)')

@@ -70,6 +70,17 @@ ok('Fig. 2 numbers = fig_b_advantage.csv (46.7/44.6 ideal, 3.3-9.2 combined)', P
 ok('Fig. 3 numbers = paper text (CV .183 -> .090/.090/.106; 14/14/13 of 15; 31.6/52.3/63.7%)',
    P['fig3']['ideal'] == [.183, .183, .183] and P['fig3']['surged'] == [.09, .09, .106] and P['fig3']['below'] == [14, 14, 13]
    and P['fig3']['share_surged'] == [31.6, 52.3, 63.7], str(P['fig3']))
+# Fig. 3 shares recomputed independently: numerator and denominator from the SAME runs
+# (surged runs at each level; the same seeds' undisturbed runs for the caption's no-surge share)
+import pandas as _pd
+_R = _pd.read_csv(os.path.join(HERE, '00_input', 'runs', 'all_runs.csv')); _R = _R[(_R.experiment == 'E3') & (_R.controller == 'NC')]
+_base = _R[_R.setting == 'base'].set_index('seed'); _sh, _sb, _same = [], [], True
+for _k in (1, 2, 3):
+    _x = _R[(_R.setting == f'global_sd{_k}') & (_R.surge_factor > 1)].set_index('seed'); _b = _base.loc[_x.index]
+    _same &= list(_x.index) == list(_b.index)
+    _sh.append(round(100 * _x.unfinished.sum() / _x.n_riders.sum(), 1)); _sb.append(round(100 * _b.unfinished.sum() / _b.n_riders.sum(), 3))
+ok('Fig. 3 shares: numerator and denominator from the same runs (surged; same seeds undisturbed = 0.028%)',
+   _same and _sh == P['fig3']['share_surged'] and _sb == P['fig3']['share_ideal'] and _sb == [0.028] * 3, f'surged {_sh}; same seeds undisturbed {_sb}')
 D = {(r['setting'], r['controller']): r for r in _csv.DictReader(open(os.path.join(HERE, '00_input', 'conference_paper_figures', 'rerun_v3', 'degradation.csv')))
      if r['build'] == 'v3T' and r['metric'] == 'wait_s'}
 ok('Fig. 4 gaps = paper text (1,243 / 1,494 / 1,330 s)', P['fig4']['NC'] == {'gap_after': 1243, 'gap_end': 1494} and P['fig4']['EH']['gap_end'] == 1330, str(P['fig4']))

@@ -1,43 +1,44 @@
-PASS  Same style module in paper/ and poster/                                                   
-PASS  fig1_surge_shapes: Times New Roman only                                                   GLSHTZ+TimesNewRomanPSMT
-PASS  fig1_surge_shapes: smallest text >= 7 pt                                                  smallest 7.0 pt, largest 8.0 pt
-PASS  fig2_cv_cut: Times New Roman only                                                         CBHRJF+TimesNewRomanPSMT
-PASS  fig2_cv_cut: smallest text >= 7 pt                                                        smallest 7.0 pt, largest 8.0 pt
-PASS  fig3_surge: Times New Roman only                                                          EHKEMA+TimesNewRomanPSMT, FPAZXB+TimesNewRomanPS-ItalicMT
-PASS  fig3_surge: smallest text >= 7 pt                                                         smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
-PASS  fig4_breakdown_trajectories: Times New Roman only                                         CGBFBD+TimesNewRomanPSMT
-PASS  fig4_breakdown_trajectories: smallest text >= 7 pt                                        smallest 7.0 pt, largest 8.0 pt
-PASS  fig5_waiting_ratio: Times New Roman only                                                  DKSYZO+TimesNewRomanPSMT, GKVAMJ+TimesNewRomanPS-ItalicMT
-PASS  fig5_waiting_ratio: smallest text >= 7 pt                                                 smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
-PASS  M_workflow: Times New Roman only                                                          BCQGRN+TimesNewRomanPSMT, GOJPGY+TimesNewRomanPS-BoldMT
-PASS  M_workflow: smallest text >= 18 pt                                                        smallest 20.0 pt, largest 22.0 pt
-PASS  R_advantage: Times New Roman only                                                         DGFVTS+TimesNewRomanPSMT
-PASS  R_advantage: smallest text >= 18 pt                                                       smallest 20.0 pt, largest 24.0 pt
-PASS  R_surge: Times New Roman only                                                             DPQYFH+TimesNewRomanPSMT, FPAZXB+TimesNewRomanPS-ItalicMT
-PASS  R_surge: smallest text >= 18 pt                                                           smallest 20.0 pt, largest 22.0 pt; subscript d at 14.0 pt (70%)
-PASS  R_breakdown: Times New Roman only                                                         HJTLKU+TimesNewRomanPSMT
-PASS  R_breakdown: smallest text >= 18 pt                                                       smallest 20.0 pt, largest 22.0 pt
-PASS  fig1_surge_shapes: only palette colours                                                   
-PASS  fig2_cv_cut: only palette colours                                                         
-PASS  fig3_surge: only palette colours                                                          
-PASS  fig4_breakdown_trajectories: only palette colours                                         
-PASS  fig5_waiting_ratio: only palette colours                                                  
-PASS  M_workflow: only palette colours                                                          
-PASS  R_advantage: only palette colours                                                         
-PASS  R_surge: only palette colours                                                             
-PASS  R_breakdown: only palette colours                                                         
-PASS  fig1_surge_shapes: 3.35 in wide                                                           3.35 x 1.75 in
-PASS  fig2_cv_cut: 3.35 in wide                                                                 3.35 x 1.95 in
-PASS  fig3_surge: 3.35 in wide                                                                  3.35 x 1.95 in
-PASS  fig4_breakdown_trajectories: 3.35 in wide                                                 3.35 x 2.35 in
-PASS  fig5_waiting_ratio: 3.35 in wide                                                          3.35 x 2.30 in
-PASS  Fig. 1 numbers                                                                            {'f': 3.826, 'normal': 10.0, 'wide': 38.3, 'local': 60.0, 't0': 50.0, 't1': 110.0, 'end': 140.0}
-PASS  Fig. 2 numbers = fig_b_advantage.csv (46.7/44.6 ideal, 3.3-9.2 combined)                  {'FH': [46.7, 44.6, 13.4, 4.5, 7.1, 4.8], 'EH': [44.6, 30.6, 13.1, 5.8, 9.2, 3.3]}
-PASS  Fig. 3 numbers = paper text (CV .183 -> .090/.090/.106; 14/14/13 of 15; 31.6/52.3/63.7%)  {'ideal': [0.183, 0.183, 0.183], 'surged': [0.09, 0.09, 0.106], 'below': [14, 14, 13], 'share_surged': [31.6, 52.3, 63.7], 'share_ideal': [0.0, 0.0, 0.0]}
-PASS  Fig. 4 gaps = paper text (1,243 / 1,494 / 1,330 s)                                        {'NC': {'gap_after': 1243, 'gap_end': 1494}, 'EH': {'gap_after': 1243, 'gap_end': 1330}}
-PASS  Fig. 5 numbers = degradation.csv (all but the surge, which is surged runs only)           
-PASS  Fig. 5 surged-run ratio at sigma_d = 3 (NC 5.87)                                          {'NC': [5.87, 4.74, 6.83], 'FH': [5.96, 4.83, 6.91], 'EH': [5.95, 4.81, 6.92]}
-PASS  Poster numbers                                                                            
-PASS  Rule colours differ in grayscale AND in marker shape                                      luminance {'NC': 0, 'FH': 106, 'EH': 148}
+PASS  Same style module in paper/ and poster/                                                                
+PASS  fig1_surge_shapes: Times New Roman only                                                                GLSHTZ+TimesNewRomanPSMT
+PASS  fig1_surge_shapes: smallest text >= 7 pt                                                               smallest 7.0 pt, largest 8.0 pt
+PASS  fig2_cv_cut: Times New Roman only                                                                      CBHRJF+TimesNewRomanPSMT
+PASS  fig2_cv_cut: smallest text >= 7 pt                                                                     smallest 7.0 pt, largest 8.0 pt
+PASS  fig3_surge: Times New Roman only                                                                       EHKEMA+TimesNewRomanPSMT, FPAZXB+TimesNewRomanPS-ItalicMT
+PASS  fig3_surge: smallest text >= 7 pt                                                                      smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
+PASS  fig4_breakdown_trajectories: Times New Roman only                                                      CGBFBD+TimesNewRomanPSMT
+PASS  fig4_breakdown_trajectories: smallest text >= 7 pt                                                     smallest 7.0 pt, largest 8.0 pt
+PASS  fig5_waiting_ratio: Times New Roman only                                                               DKSYZO+TimesNewRomanPSMT, GKVAMJ+TimesNewRomanPS-ItalicMT
+PASS  fig5_waiting_ratio: smallest text >= 7 pt                                                              smallest 7.0 pt, largest 8.0 pt; subscript d at 4.9 pt (70%)
+PASS  M_workflow: Times New Roman only                                                                       BCQGRN+TimesNewRomanPSMT, GOJPGY+TimesNewRomanPS-BoldMT
+PASS  M_workflow: smallest text >= 18 pt                                                                     smallest 20.0 pt, largest 22.0 pt
+PASS  R_advantage: Times New Roman only                                                                      DGFVTS+TimesNewRomanPSMT
+PASS  R_advantage: smallest text >= 18 pt                                                                    smallest 20.0 pt, largest 24.0 pt
+PASS  R_surge: Times New Roman only                                                                          DPQYFH+TimesNewRomanPSMT, FPAZXB+TimesNewRomanPS-ItalicMT
+PASS  R_surge: smallest text >= 18 pt                                                                        smallest 20.0 pt, largest 22.0 pt; subscript d at 14.0 pt (70%)
+PASS  R_breakdown: Times New Roman only                                                                      HJTLKU+TimesNewRomanPSMT
+PASS  R_breakdown: smallest text >= 18 pt                                                                    smallest 20.0 pt, largest 22.0 pt
+PASS  fig1_surge_shapes: only palette colours                                                                
+PASS  fig2_cv_cut: only palette colours                                                                      
+PASS  fig3_surge: only palette colours                                                                       
+PASS  fig4_breakdown_trajectories: only palette colours                                                      
+PASS  fig5_waiting_ratio: only palette colours                                                               
+PASS  M_workflow: only palette colours                                                                       
+PASS  R_advantage: only palette colours                                                                      
+PASS  R_surge: only palette colours                                                                          
+PASS  R_breakdown: only palette colours                                                                      
+PASS  fig1_surge_shapes: 3.35 in wide                                                                        3.35 x 1.75 in
+PASS  fig2_cv_cut: 3.35 in wide                                                                              3.35 x 1.95 in
+PASS  fig3_surge: 3.35 in wide                                                                               3.35 x 1.95 in
+PASS  fig4_breakdown_trajectories: 3.35 in wide                                                              3.35 x 2.35 in
+PASS  fig5_waiting_ratio: 3.35 in wide                                                                       3.35 x 2.30 in
+PASS  Fig. 1 numbers                                                                                         {'f': 3.826, 'normal': 10.0, 'wide': 38.3, 'local': 60.0, 't0': 50.0, 't1': 110.0, 'end': 140.0}
+PASS  Fig. 2 numbers = fig_b_advantage.csv (46.7/44.6 ideal, 3.3-9.2 combined)                               {'FH': [46.7, 44.6, 13.4, 4.5, 7.1, 4.8], 'EH': [44.6, 30.6, 13.1, 5.8, 9.2, 3.3]}
+PASS  Fig. 3 numbers = paper text (CV .183 -> .090/.090/.106; 14/14/13 of 15; 31.6/52.3/63.7%)               {'ideal': [0.183, 0.183, 0.183], 'surged': [0.09, 0.09, 0.106], 'below': [14, 14, 13], 'share_surged': [31.6, 52.3, 63.7], 'share_ideal': [0.028, 0.028, 0.028]}
+PASS  Fig. 3 shares: numerator and denominator from the same runs (surged; same seeds undisturbed = 0.028%)  surged [np.float64(31.6), np.float64(52.3), np.float64(63.7)]; same seeds undisturbed [np.float64(0.028), np.float64(0.028), np.float64(0.028)]
+PASS  Fig. 4 gaps = paper text (1,243 / 1,494 / 1,330 s)                                                     {'NC': {'gap_after': 1243, 'gap_end': 1494}, 'EH': {'gap_after': 1243, 'gap_end': 1330}}
+PASS  Fig. 5 numbers = degradation.csv (all but the surge, which is surged runs only)                        
+PASS  Fig. 5 surged-run ratio at sigma_d = 3 (NC 5.87)                                                       {'NC': [5.87, 4.74, 6.83], 'FH': [5.96, 4.83, 6.91], 'EH': [5.95, 4.81, 6.92]}
+PASS  Poster numbers                                                                                         
+PASS  Rule colours differ in grayscale AND in marker shape                                                   luminance {'NC': 0, 'FH': 106, 'EH': 148}
 
-41/41 pass
+42/42 pass
